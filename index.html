@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIBRAS - Datilologia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>✋ DATILOLOGIA em LIBRAS 🤟</h1>
+        
+       
+        <button onclick="buscarPalavra()">
+            🔤 PALAVRA ALEATÓRIA
+        </button>
+        
+        <div id="loading" style="display: none;">
+            <div class="loading"></div>
+        </div>
+        
+        <div class="palavra" id="palavra">
+            - - -
+        </div>
+    </div>
+
+    <script>
+        async function buscarPalavra() {
+            // Mostra loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('palavra').innerHTML = '...';
+            
+            try {
+                // Busca palavra na API
+                const resposta = await fetch('https://worddrip.onrender.com/');
+                const dados = await resposta.json();
+                
+                // Mostra só a palavra em maiúsculo
+                document.getElementById('palavra').innerHTML = dados.word.toUpperCase();
+                
+            } catch (erro) {
+                document.getElementById('palavra').innerHTML = 'ERRO! Tente novamente';
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+        
+        // Carrega uma palavra ao abrir a página
+        buscarPalavra();
+    </script>
+</body>
+</html>
